@@ -4,21 +4,33 @@ A Python-based stock monitoring application that automatically fetches stock mar
 
 The application uses the Finnhub API to retrieve stock prices and ExchangeRate-API to convert USD prices into EUR. Stock information is processed using Pandas and stored in Excel workbooks for monitoring and analysis.
 
+📑 Table of Contents
+Features
+Technologies Used
+Project Structure
+Installation
+Configuration
+Running the Application
+Excel Report Structure
+Application Workflow
+Automation
+Future Enhancements
+Disclaimer
 ✨ Features
 Automated Stock Data Retrieval: Fetches stock market data using the Finnhub API.
-Currency Conversion: Converts stock prices from USD to EUR using live exchange rates.
+Currency Conversion: Converts stock prices from USD to EUR using exchange rates.
 Stock Performance Tracking: Calculates opening prices, current prices, and percentage price changes.
-Stock Categorisation: Automatically categorises stocks based on a configurable percentage increase threshold.
-Historical Comparison: Compares current stock prices with previously recorded values to identify price differences.
+Stock Categorisation: Categorises stocks based on a configurable percentage increase threshold.
+Historical Comparison: Compares current stock prices with previously recorded values.
 Personal Stock Portfolio: Maintains a separate list of personally monitored stocks.
 Excel Reporting: Generates structured Excel reports with multiple worksheets and colour-coded information.
-Web Dashboard: Displays stock information through a Flask-powered dashboard.
+Interactive Web Dashboard: Displays stock information through a Flask-powered dashboard.
 Automated Execution: Supports periodic execution through a Windows batch scheduler.
 🛠️ Technologies Used
 Technology	Purpose
-Python	Core application
+Python	Core application development
 Pandas	Data processing and analysis
-Finnhub API	Stock market data
+Finnhub API	Stock market data retrieval
 ExchangeRate-API	Currency conversion
 OpenPyXL	Excel workbook reading
 XlsxWriter	Excel report generation
@@ -54,17 +66,22 @@ Iteration_3/
     └── Generated stock data and reports
 
 ⚙️ Installation
-1. Clone the repository
+1. Clone the Repository
 bash
 git clone https://github.com/Sanriya-afk/Iteration_3.git
+
+
+Navigate to the project directory:
+
+bash
 cd Iteration_3
 
-2. Create a virtual environment
+2. Create a Virtual Environment
 bash
 python -m venv .venv
 
 
-Activate the environment:
+Activate the virtual environment.
 
 Windows:
 
@@ -77,46 +94,64 @@ macOS/Linux:
 bash
 source .venv/bin/activate
 
-3. Install dependencies
+3. Install Dependencies
 bash
 pip install -r requirements.txt
 
-4. Configure stock symbols
+⚙️ Configuration
+1. Configure Stock Symbols
 
-Add the stock ticker symbols you want to monitor to the following files:
+Add stock ticker symbols to the following text files:
 
-new_stocks.txt – Stocks to be analysed and categorised.
-my_stock.txt – Stocks in your personal watchlist.
+File	Description
+new_stocks.txt	Stock symbols to be analysed and categorised
+my_stock.txt	Personally monitored stock symbols
 
 Add one stock symbol per line.
 
-5. Configure the stock threshold
+2. Configure Stock Threshold
 
-Update config.ini:
+Update the config.ini file:
 
 ini
 [settings]
 rise_threshold = 2
 
 
-The threshold determines how stocks are categorised:
+The threshold determines how stocks are categorised according to their percentage price increase.
 
 NewStock: Stocks with a percentage increase above the configured threshold.
 WatchedStock: Stocks with a percentage increase equal to or below the threshold.
-🚀 Running the Application
-Step 1: Generate stock reports
+3. API Configuration
 
-Run:
+The application requires API access for:
+
+Finnhub – Stock market data.
+ExchangeRate-API – Currency conversion.
+
+Ensure valid API credentials are configured before running the application. Avoid committing API keys or other sensitive credentials to GitHub.
+
+🚀 Running the Application
+Step 1: Generate Stock Reports
+
+Run the stock processing script:
 
 bash
 python iteration_3.py
 
 
-The script fetches stock data, processes the results, compares previous stock prices, and generates an Excel workbook.
+This script:
 
-Step 2: Launch the dashboard
+Reads stock symbols from the input files.
+Retrieves stock market information.
+Fetches the latest currency exchange rate.
+Calculates stock price changes.
+Compares current and previously recorded prices.
+Categorises stocks based on the configured threshold.
+Generates the Excel report.
+Step 2: Launch the Dashboard
 
-Run:
+After generating the Excel workbook, run:
 
 bash
 python app.py
@@ -128,57 +163,97 @@ text
 http://127.0.0.1:5000
 
 
-The dashboard displays:
+The dashboard provides an overview of the processed stock information.
 
-Timezone and last refreshed information.
+Dashboard Information
+Last refreshed timestamp.
+Timezone information.
 NASDAQ market status indicator.
 NewStock information.
 WatchedStock information.
 MyStock information.
-Step 3: Automate execution (Optional)
-
-The repository includes Auto_scheduler_every_30mins.bat for Windows.
-
-It repeatedly executes the stock data processing script at 30-minute intervals.
-
-Update the directory paths in the batch file to match your local project location before running it.
-
 📊 Excel Report Structure
 
-The generated Excel workbook contains four worksheets:
+The application generates an Excel workbook named:
+
+stock_data_output_1.xlsx
+
+The workbook contains four worksheets:
 
 Worksheet	Description
-Timezonesheet	Last refreshed timestamp and timezone
-NewStock	Stocks exceeding the configured rise threshold
-WatchedStock	Stocks below or equal to the threshold
+Timezonesheet	Last refreshed timestamp and timezone information
+NewStock	Stocks exceeding the configured percentage increase threshold
+WatchedStock	Stocks below or equal to the configured threshold
 MyStock	Personally monitored stocks
 
-The report also includes stock opening prices, current prices, percentage changes, and execution information.
+The reports include relevant stock prices, percentage changes, and execution information.
 
 🔄 Application Workflow
-Read stock symbols from the input text files.
-Fetch stock quotes through the Finnhub API.
-Retrieve the USD-to-EUR exchange rate.
-Calculate stock price changes and percentage increases.
-Compare current prices with previously recorded stock information.
-Categorise stocks using the configured threshold.
-Generate Excel reports with formatted worksheets.
-Display the processed information through the Flask dashboard.
-⚠️ Notes
-An internet connection is required to retrieve stock market data and exchange rates.
-Valid API credentials are required for the external data services.
-Stock market data availability depends on the API providers.
-The dashboard reads the generated Excel workbook, so run the data processing script before launching the dashboard.
-The automated batch scheduler is designed for Windows.
-🔮 Future Enhancements
-Improved dashboard visualisation with interactive stock charts.
-Historical stock performance graphs.
-Additional stock market indicators.
-Automated alerts for significant price movements.
-Improved API error handling and data validation.
-Secure API key management through environment variables.
-📌 Disclaimer
+text
+       Start Application
+              |
+              v
+    Read Stock Symbols
+              |
+              v
+    Fetch Stock Market Data
+        (Finnhub API)
+              |
+              v
+    Retrieve Exchange Rates
+              |
+              v
+    Calculate Price Changes
+              |
+              v
+    Compare Previous Prices
+              |
+              v
+    Categorise Stocks
+              |
+              v
+     Generate Excel Report
+              |
+              v
+     Launch Flask Dashboard
+              |
+              v
+       Display Stock Data
 
-This project is intended for educational and personal stock market monitoring purposes. It does not provide financial advice or recommendations to buy or sell securities.
+⏰ Automation
+
+The repository includes:
+
+Auto_scheduler_every_30mins.bat
+
+This Windows batch script supports automated execution of the stock data processing script at 30-minute intervals.
+
+Before running the scheduler:
+
+Update the project directory path in the batch file.
+Ensure Python is installed and accessible.
+Activate or configure the appropriate Python environment.
+Ensure API credentials are configured.
+Execute the batch file.
+
+Note: The scheduler is designed for Windows environments.
+
+🔮 Future Enhancements
+Interactive stock price charts and visualisations.
+Historical stock performance analysis.
+Additional financial indicators.
+Automated alerts for significant stock price movements.
+Improved API error handling and data validation.
+Secure API key management using environment variables.
+Enhanced dashboard design and user experience.
+⚠️ Disclaimer
+
+This project is developed for educational and personal stock market monitoring purposes.
+
+The information provided by this application should not be considered financial advice or a recommendation to buy or sell securities. Stock market data may be delayed or subject to API availability.
+
+👩‍💻 Author
 
 Developed using Python, Flask, Pandas, and financial market APIs.
+
+GitHub Repository: Sanriya-afk/Iteration_3
